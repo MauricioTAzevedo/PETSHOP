@@ -1,0 +1,16 @@
+{
+  "name": "petcare-veterinario",
+  "version": "1.0.0",
+  "description": "Sistema completo de clinica veterinaria",
+  "private": true,
+  "scripts": {
+    "install:all": "npm install && cd backend && npm install && cd ../gateway && npm install && cd ../frontend && npm install",
+    "start:backend": "cd backend && npm start",
+    "start:gateway": "cd gateway && npm start",
+    "start:frontend": "cd frontend && npm start",
+    "dev": "concurrently \"npm run start:backend\" \"npm run start:gateway\" \"npm run start:frontend\""
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}
