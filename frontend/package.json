@@ -2,7 +2,7 @@
   "name": "petcare-frontend",
   "version": "1.0.0",
   "description": "Frontend do sistema veterinario",
-  "homepage": "https://mauriciotazevedo.github.io/TESTE-PET",
+  "homepage": "https://mauriciotazevedo.github.io/PETSHOP",
   "main": "src/index.js",
   "scripts": {
     "start": "react-scripts start",
