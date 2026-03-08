@@ -2,7 +2,8 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import {
   FaHeart, FaGraduationCap, FaMedal, FaUsers,
-  FaCalendarCheck, FaWhatsapp, FaCheckCircle, FaMapMarkerAlt
+  FaCalendarCheck, FaWhatsapp, FaCheckCircle, FaMapMarkerAlt,
+  FaPaw, FaClock, FaAward, FaHandHoldingHeart
 } from 'react-icons/fa';
 
 function About() {
@@ -27,13 +28,38 @@ function About() {
     }
   ];
 
+  const timeline = [
+    { year: '2009', title: 'Fundacao', desc: 'A PetCare nasceu com o sonho de oferecer atendimento veterinario de excelencia.', icon: <FaPaw /> },
+    { year: '2013', title: 'Expansao', desc: 'Ampliamos nossa equipe e inauguramos novas especialidades como dermatologia e odontologia.', icon: <FaUsers /> },
+    { year: '2018', title: 'Modernizacao', desc: 'Investimos em equipamentos de ultima geracao e laboratorio proprio para diagnosticos rapidos.', icon: <FaAward /> },
+    { year: '2024', title: 'Era Digital', desc: 'Lancamento do sistema de agendamento online e prontuarios digitais para mais praticidade.', icon: <FaCalendarCheck /> }
+  ];
+
+  const values = [
+    {
+      title: 'Saude em Primeiro Lugar',
+      desc: 'Priorizamos a saude e o bem-estar de cada animal, oferecendo diagnosticos precisos e tratamentos eficazes.',
+      icon: <FaCheckCircle size={32} />
+    },
+    {
+      title: 'Atendimento Humanizado',
+      desc: 'Tratamos cada pet com carinho e seus tutores com respeito, criando um ambiente acolhedor e seguro.',
+      icon: <FaHandHoldingHeart size={32} />
+    },
+    {
+      title: 'Prevencao e Educacao',
+      desc: 'Acreditamos na medicina preventiva e educamos os tutores sobre os melhores cuidados para seus animais.',
+      icon: <FaGraduationCap size={32} />
+    }
+  ];
+
   return (
     <div>
       {/* Hero */}
       <section className="hero-section" style={{ padding: '3rem 0' }}>
         <div className="container">
-          <h1 className="fw-bold">Sobre a PetCare</h1>
-          <p>Conheca nossa historia e nosso compromisso com a saude do seu pet</p>
+          <h1 className="fade-in-up fw-bold">Sobre a PetCare</h1>
+          <p className="fade-in-up">Conheca nossa historia e nosso compromisso com a saude do seu pet</p>
         </div>
       </section>
 
@@ -41,7 +67,7 @@ function About() {
       <section className="py-5">
         <div className="container">
           <div className="row align-items-center g-5">
-            <div className="col-lg-6">
+            <div className="col-lg-6 fade-in-left">
               <img
                 src="https://images.unsplash.com/photo-1629740067905-bd3f515aa553?w=600&h=400&fit=crop"
                 alt="Clinica PetCare"
@@ -50,7 +76,7 @@ function About() {
                 onError={(e) => { e.target.src = 'https://via.placeholder.com/600x400/2d6a4f/ffffff?text=PetCare'; }}
               />
             </div>
-            <div className="col-lg-6">
+            <div className="col-lg-6 fade-in-right">
               <h2 className="fw-bold mb-3" style={{ color: '#1b4332' }}>
                 <FaHeart className="me-2" style={{ color: '#e76f51' }} />
                 Quem Somos
@@ -72,13 +98,37 @@ function About() {
                   { icon: <FaMedal />, value: '100%', label: 'Dedicacao' }
                 ].map((stat, i) => (
                   <div key={i} className="col-4 text-center">
-                    <div className="fs-4 mb-1" style={{ color: '#2d6a4f' }}>{stat.icon}</div>
-                    <div className="fw-bold fs-4" style={{ color: '#1b4332' }}>{stat.value}</div>
-                    <small className="text-muted">{stat.label}</small>
+                    <div className="about-stat-card">
+                      <div className="fs-4 mb-1" style={{ color: '#2d6a4f' }}>{stat.icon}</div>
+                      <div className="stat-number" style={{ fontSize: '1.8rem' }}>{stat.value}</div>
+                      <div className="stat-text">{stat.label}</div>
+                    </div>
                   </div>
                 ))}
               </div>
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Timeline - Nossa Historia */}
+      <section className="counter-section">
+        <div className="container">
+          <div className="section-header" style={{ marginBottom: '2.5rem' }}>
+            <h2 style={{ color: 'white' }}>Nossa Trajetoria</h2>
+            <div className="divider" style={{ background: 'linear-gradient(to right, var(--secondary), #fff)' }}></div>
+          </div>
+          <div className="row g-4">
+            {timeline.map((item, i) => (
+              <div key={i} className={`col-lg-3 col-md-6 fade-in-up stagger-${i + 1}`}>
+                <div className="glass-card text-center p-4 h-100" style={{ background: 'rgba(255,255,255,0.1)', border: '1px solid rgba(255,255,255,0.15)' }}>
+                  <div style={{ fontSize: '2rem', marginBottom: '0.75rem', opacity: 0.8 }}>{item.icon}</div>
+                  <div style={{ fontFamily: 'Poppins, sans-serif', fontWeight: 900, fontSize: '1.8rem', marginBottom: '0.25rem' }}>{item.year}</div>
+                  <h5 className="fw-bold mb-2" style={{ color: 'rgba(255,255,255,0.95)' }}>{item.title}</h5>
+                  <p className="mb-0" style={{ fontSize: '0.9rem', opacity: 0.8 }}>{item.desc}</p>
+                </div>
+              </div>
+            ))}
           </div>
         </div>
       </section>
@@ -91,26 +141,12 @@ function About() {
             <div className="divider"></div>
           </div>
           <div className="row g-4">
-            {[
-              {
-                title: 'Saude em Primeiro Lugar',
-                desc: 'Priorizamos a saude e o bem-estar de cada animal, oferecendo diagnosticos precisos e tratamentos eficazes.',
-                icon: <FaCheckCircle size={40} />
-              },
-              {
-                title: 'Atendimento Humanizado',
-                desc: 'Tratamos cada pet com carinho e seus tutores com respeito, criando um ambiente acolhedor e seguro.',
-                icon: <FaHeart size={40} />
-              },
-              {
-                title: 'Prevencao e Educacao',
-                desc: 'Acreditamos na medicina preventiva e educamos os tutores sobre os melhores cuidados para seus animais.',
-                icon: <FaGraduationCap size={40} />
-              }
-            ].map((item, i) => (
-              <div key={i} className="col-lg-4">
-                <div className="card border-0 shadow-sm h-100 text-center p-4" style={{ borderRadius: '16px' }}>
-                  <div className="mb-3" style={{ color: '#2d6a4f' }}>{item.icon}</div>
+            {values.map((item, i) => (
+              <div key={i} className={`col-lg-4 fade-in-up stagger-${i + 1}`}>
+                <div className="feature-card">
+                  <div className="feature-icon">
+                    {item.icon}
+                  </div>
                   <h5 className="fw-bold" style={{ color: '#1b4332' }}>{item.title}</h5>
                   <p className="text-muted mb-0">{item.desc}</p>
                 </div>
@@ -130,18 +166,21 @@ function About() {
           </div>
           <div className="row g-4 justify-content-center">
             {team.map((member, i) => (
-              <div key={i} className="col-lg-4 col-md-6">
-                <div className="card border-0 shadow-sm text-center h-100" style={{ borderRadius: '16px', overflow: 'hidden' }}>
-                  <img
-                    src={member.image}
-                    alt={member.name}
-                    style={{ width: '100%', height: '280px', objectFit: 'cover' }}
-                    onError={(e) => { e.target.src = 'https://via.placeholder.com/300x280/2d6a4f/ffffff?text=Veterinario'; }}
-                  />
+              <div key={i} className={`col-lg-4 col-md-6 fade-in-up stagger-${i + 1}`}>
+                <div className="card team-card text-center h-100">
+                  <div style={{ overflow: 'hidden' }}>
+                    <img
+                      src={member.image}
+                      alt={member.name}
+                      onError={(e) => { e.target.src = 'https://via.placeholder.com/300x280/2d6a4f/ffffff?text=Veterinario'; }}
+                    />
+                  </div>
                   <div className="card-body p-4">
                     <h5 className="fw-bold mb-1" style={{ color: '#1b4332' }}>{member.name}</h5>
                     <p className="mb-1" style={{ color: '#2d6a4f', fontWeight: 600 }}>{member.role}</p>
-                    <small className="text-muted">{member.experience}</small>
+                    <small className="text-muted">
+                      <FaClock className="me-1" />{member.experience}
+                    </small>
                   </div>
                 </div>
               </div>
@@ -158,7 +197,7 @@ function About() {
             <div className="divider"></div>
           </div>
           <div className="row g-4 align-items-center">
-            <div className="col-lg-6">
+            <div className="col-lg-6 fade-in-left">
               <div className="card border-0 shadow-sm p-4" style={{ borderRadius: '16px' }}>
                 <h5 className="fw-bold mb-3" style={{ color: '#1b4332' }}>Informacoes</h5>
                 <p className="mb-2"><strong>Endereco:</strong> Rua dos Animais, 123 - Centro</p>
@@ -184,7 +223,7 @@ function About() {
                 </div>
               </div>
             </div>
-            <div className="col-lg-6">
+            <div className="col-lg-6 fade-in-right">
               <div
                 className="rounded overflow-hidden shadow-sm"
                 style={{ borderRadius: '16px', height: '350px' }}

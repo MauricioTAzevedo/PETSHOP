@@ -24,8 +24,10 @@ import About from './pages/About';
 import NotFound from './pages/NotFound';
 
 function App() {
+  const basename = process.env.PUBLIC_URL || '';
+
   return (
-    <Router>
+    <Router basename={basename}>
       <ErrorBoundary>
         <div className="d-flex flex-column min-vh-100">
           <Navbar />

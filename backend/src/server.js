@@ -8,7 +8,7 @@ const PORT = process.env.PORT || 3001;
 
 // Middlewares
 app.use(cors({
-  origin: ['http://localhost:3000', 'http://localhost:3002'],
+  origin: ['http://localhost:3000', 'http://localhost:3002', 'https://mauriciotazevedo.github.io'],
   credentials: true
 }));
 app.use(express.json());

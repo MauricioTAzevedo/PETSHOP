@@ -11,6 +11,7 @@ const app = express();
 const PORT = process.env.GATEWAY_PORT || 3002;
 const BACKEND_URL = process.env.BACKEND_URL || 'http://localhost:3001';
 const CORS_ORIGIN = process.env.CORS_ORIGIN || 'http://localhost:3000';
+const ALLOWED_ORIGINS = [CORS_ORIGIN, 'https://mauriciotazevedo.github.io'];
 
 // Seguranca
 app.use(helmet({
@@ -20,7 +21,13 @@ app.use(helmet({
 
 // CORS
 app.use(cors({
-  origin: CORS_ORIGIN,
+  origin: function (origin, callback) {
+    if (!origin) return callback(null, true);
+    if (ALLOWED_ORIGINS.indexOf(origin) !== -1) {
+      return callback(null, true);
+    }
+    return callback(new Error('CORS not allowed'), false);
+  },
   credentials: true,
   methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
   allowedHeaders: ['Content-Type', 'Authorization']
