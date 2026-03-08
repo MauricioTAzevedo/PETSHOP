@@ -1,0 +1,13 @@
+{
+  "files": {
+    "main.css": "/PETSHOP/static/css/main.022d99b7.css",
+    "main.js": "/PETSHOP/static/js/main.770241c8.js",
+    "index.html": "/PETSHOP/index.html",
+    "main.022d99b7.css.map": "/PETSHOP/static/css/main.022d99b7.css.map",
+    "main.770241c8.js.map": "/PETSHOP/static/js/main.770241c8.js.map"
+  },
+  "entrypoints": [
+    "static/css/main.022d99b7.css",
+    "static/js/main.770241c8.js"
+  ]
+}
